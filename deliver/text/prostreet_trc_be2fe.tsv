@@ -1,0 +1,55 @@
+﻿stable_id	index	hash	en	zh	controls
+prostreet/trc_be2fe/0000_26CB7745	0	26CB7745	FILE SIZE		
+prostreet/trc_be2fe/0001_1DCAA4DE	1	1DCAA4DE	FILES		
+prostreet/trc_be2fe/0002_2FA4332D	2	2FA4332D	LAST SAVE		
+prostreet/trc_be2fe/0003_11F27441	3	11F27441	Corrupt		
+prostreet/trc_be2fe/0004_47143367	4	47143367	DELETE %s		%s
+prostreet/trc_be2fe/0005_75D28A52	5	75D28A52	LOAD %s		%s
+prostreet/trc_be2fe/0006_03D052FC	6	03D052FC	New		
+prostreet/trc_be2fe/0007_E6FE77A1	7	E6FE77A1	SAVE %s		%s
+prostreet/trc_be2fe/0008_251C250D	8	251C250D	Cancel		
+prostreet/trc_be2fe/0009_7D6FF371	9	7D6FF371	Cancel format?		
+prostreet/trc_be2fe/0010_FCF8C4A8	10	FCF8C4A8	Cancel load?		
+prostreet/trc_be2fe/0011_0C0C8C99	11	0C0C8C99	Memory Stick™ error! Please check Memory Stick™ and try again.		
+prostreet/trc_be2fe/0012_955ED6D2	12	955ED6D2	The Memory Stick™ was removed.		
+prostreet/trc_be2fe/0013_DB7A5FC7	13	DB7A5FC7	The Memory Stick™ was removed. Do you wish to retry?		
+prostreet/trc_be2fe/0014_D8A76CF9	14	D8A76CF9	Checking Memory Stick™. Do not remove the Memory Stick™ or reset/switch off the console.		
+prostreet/trc_be2fe/0015_A2F2DD28	15	A2F2DD28	Continue without loading		
+prostreet/trc_be2fe/0016_C9799AC3	16	C9799AC3	Are you sure you want to delete this save game?		
+prostreet/trc_be2fe/0017_F7A58C9E	17	F7A58C9E	Delete failed!		
+prostreet/trc_be2fe/0018_0341E292	18	0341E292	Delete Successful.		
+prostreet/trc_be2fe/0019_0999310F	19	0999310F	Deleting data from Memory Stick™.  Do not remove Memory Stick™, or reset/switch off the console.		
+prostreet/trc_be2fe/0020_67DF517E	20	67DF517E	Deleting data from Memory Stick™.  Do not remove Memory Stick™ or reset/switch off the console.		
+prostreet/trc_be2fe/0021_EF3D7DB9	21	EF3D7DB9	Are you sure you want to format Memory Stick™ ?		
+prostreet/trc_be2fe/0022_F3052414	22	F3052414	Format failed. An error occurred while formatting the Memory Stick™. Do you wish to continue the game without saving?		
+prostreet/trc_be2fe/0023_6A9468C8	23	6A9468C8	Format Successful.		
+prostreet/trc_be2fe/0024_70EBB745	24	70EBB745	Formatting Memory Stick™. Do not remove Memory Stick™ or reset/switch off the console.		
+prostreet/trc_be2fe/0025_857B840E	25	857B840E	Load failed. Save game data on Memory Stick™  appears to be corrupt.		
+prostreet/trc_be2fe/0026_D6C180CB	26	D6C180CB	Load failed!		
+prostreet/trc_be2fe/0027_0A4DE031	27	0A4DE031	No <game title> save data present on Memory Stick™.		<game title>
+prostreet/trc_be2fe/0028_C5DC5C5F	28	C5DC5C5F	Load Successful.		
+prostreet/trc_be2fe/0029_CC33AADC	29	CC33AADC	Loading data from Memory Stick™. Do not remove the Memory Stick™ or reset/switch off the console.		
+prostreet/trc_be2fe/0030_93F91E12	30	93F91E12	Autosave has been disabled.		
+prostreet/trc_be2fe/0031_ED0FDA57	31	ED0FDA57	Load Failed. Would you like to retry?		
+prostreet/trc_be2fe/0032_D47BF946	32	D47BF946	Save Failed. Would you like to retry?		
+prostreet/trc_be2fe/0033_D574A997	33	D574A997	The status of the Memory Stick™ has changed. Do you want to save game data?\n		\n
+prostreet/trc_be2fe/0034_7CE94D44	34	7CE94D44	No		
+prostreet/trc_be2fe/0035_393D2C5D	35	393D2C5D	No Memory Stick™ inserted.		
+prostreet/trc_be2fe/0036_7CE94D61	36	7CE94D61	OK		
+prostreet/trc_be2fe/0037_82D2906A	37	82D2906A	Are you sure you want to overwrite save game data?		
+prostreet/trc_be2fe/0038_BE2D9FBA	38	BE2D9FBA	Save Failed. An error occurred while saving game data to the Memory Stick™. Do you wish to continue the game without saving?		
+prostreet/trc_be2fe/0039_061373D3	39	061373D3	The Memory Stick™ is unformatted. Format Memory Stick™?		
+prostreet/trc_be2fe/0040_098FC863	40	098FC863	Insufficient space on the Memory Stick™. Insert a Memory Stick™ with at least %2 KB of free space. Retry?		%2
+prostreet/trc_be2fe/0041_AD0E9387	41	AD0E9387	No Memory Stick™ inserted. Do you want to continue the game without saving?		
+prostreet/trc_be2fe/0042_9ACC592E	42	9ACC592E	Save Successful.		
+prostreet/trc_be2fe/0043_A123A7AB	43	A123A7AB	Saving data to Memory Stick™. Do not remove Memory Stick™ or reset/switch off the console.		
+prostreet/trc_be2fe/0044_CBB950E3	44	CBB950E3	System was put in sleep mode. Please load again.		
+prostreet/trc_be2fe/0045_CBBCEEB2	45	CBBCEEB2	System was put in sleep mode. Please save again.		
+prostreet/trc_be2fe/0046_1ADEAB53	46	1ADEAB53	Please ensure that there is at least\n%d KB of free space on the Memory Stick™ to save game data.		\n %d
+prostreet/trc_be2fe/0047_3F9CFFDE	47	3F9CFFDE	This game uses an Autosave feature. Insertion of a Memory Stick™ beyond this point may cause data to be overwritten. Do you want to enable the Autosave feature?		
+prostreet/trc_be2fe/0048_7E183873	48	7E183873	Autosave feature enabled. Do not remove the Memory Stick™ or switch off the system when the Memory Stick™ access indicator is flashing.		
+prostreet/trc_be2fe/0049_E3479F82	49	E3479F82	Insufficient space on the Memory Stick™ to save new game data. Insert a Memory Stick™ with at least %2 KB of free space. Do you want to start?		%2
+prostreet/trc_be2fe/0050_EBBACDC1	50	EBBACDC1	Are you sure you want to continue without the Autosave feature? Caution! If you choose to do so, your progress and settings will not be saved automatically.		
+prostreet/trc_be2fe/0051_CEF59806	51	CEF59806	No Memory Stick™ inserted. If you wish to save game data, insert a Memory Stick™ with at least %2KB of free space. Do you want to start?		%2
+prostreet/trc_be2fe/0052_9497D509	52	9497D509	The Memory Stick™  is unformatted.		
+prostreet/trc_be2fe/0053_1A132398	53	1A132398	Yes		

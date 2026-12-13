@@ -1,0 +1,29 @@
+22:36:323 PoolW IO 8   E[AUDIO]: UI\BackgroundAudio.cpp:568 Failed to load the default sample for UI sound 1
+22:36:323 PoolW IO 8   E[AUDIO]: UI\BackgroundAudio.cpp:568 Failed to load the default sample for UI sound 0
+22:36:323 PoolW IO 8   E[AUDIO]: UI\BackgroundAudio.cpp:568 Failed to load the default sample for UI sound 2
+22:36:323 PoolW IO 8   E[AUDIO]: UI\BackgroundAudio.cpp:568 Failed to load the default sample for UI sound 3
+22:36:323 PoolW IO 8   E[AUDIO]: UI\BackgroundAudio.cpp:568 Failed to load the default sample for UI sound 4
+22:36:323 PoolW IO 8   E[AUDIO]: UI\BackgroundAudio.cpp:568 Failed to load the default sample for UI sound 5
+22:36:323 PoolW IO 8   E[AUDIO]: UI\BackgroundAudio.cpp:568 Failed to load the default sample for UI sound 6
+22:36:376 EmuThread    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Inconsolata-Regular.ttf
+22:36:377 EmuThread    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Bold.ttf
+22:36:377 EmuThread    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Italic.ttf
+22:36:377 EmuThread    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Light.ttf
+22:36:378 EmuThread    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Regular.ttf
+22:36:758 ExecLoader   N[BOOT]: Core\System.cpp:634 PPSSPP v1.20.4
+22:36:779 EmuThread    E[G3D]: UI\UIAtlas.cpp:442 I_BG is missing. Not present in SVG files and no suitable PNG found (ui_images/bg.png)
+22:36:779 EmuThread    E[G3D]: UI\UIAtlas.cpp:442 I_DROP_SHADOW is missing. Not present in SVG files and no suitable PNG found (ui_images/drop_shadow.png)
+22:36:779 EmuThread    E[G3D]: UI\UIAtlas.cpp:442 I_ICON is missing. Not present in SVG files and no suitable PNG found (ui_images/icon.png)
+22:36:779 EmuThread    E[G3D]: UI\UIAtlas.cpp:442 I_ICON_GOLD is missing. Not present in SVG files and no suitable PNG found (ui_images/icon_gold.png)
+22:36:779 EmuThread    E[G3D]: UI\UIAtlas.cpp:442 I_PSP_DISPLAY is missing. Not present in SVG files and no suitable PNG found (ui_images/psp_display.png)
+22:36:779 EmuThread    E[G3D]: UI\UIAtlas.cpp:442 I_RETROACHIEVEMENTS_LOGO is missing. Not present in SVG files and no suitable PNG found (ui_images/retroachievements_logo.png)
+22:36:942 idle0        N[BOOT]: UI\EmuScreen.cpp:391 Booted E:/汉化工程/ea-psp-localization-kit/work/smoke_isos/prostreet_smoke.iso...
+22:37:811 user_main    E[CPU]: MIPS\MIPSVFPUUtils.cpp:1000 Error loading 'vfpu/vfpu_sin_lut8192.dat' (size=0, expected: 4100)
+22:37:811 user_main    E[CPU]: MIPS\MIPSVFPUUtils.cpp:1000 Error loading 'vfpu/vfpu_sin_lut8192.dat' (size=0, expected: 4100)
+22:37:878 user_main    E[SCEAUDIO]: HLE\sceAudio.cpp:233 SCE_KERNEL_ERROR_AUDIO_CHANNEL_NOT_INIT=sceAudioSetChannelDataLen(0, 512): channel 0 not reserved
+22:38:818 user_main    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Inconsolata-Regular.ttf
+22:38:818 user_main    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Bold.ttf
+22:38:818 user_main    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Italic.ttf
+22:38:818 user_main    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Light.ttf
+22:38:818 user_main    E[G3D]: Text\draw_text_win.cpp:85 Failed to add font resource from assets/Roboto_Condensed-Regular.ttf
+22:44:957 user_main    E[SCEKERNEL]: HLE\sceKernelSemaphore.cpp:240 UNKNOWN_SEMID=sceKernelDeleteSema(283): bad sema id

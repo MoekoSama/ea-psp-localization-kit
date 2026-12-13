@@ -1,0 +1,212 @@
+{
+  "underground_rivals": {
+    "slug": "underground_rivals",
+    "expected_id": "ULUS10007",
+    "actual_id": "ULUS10007",
+    "title": "Need For Speed™ Underground Rivals",
+    "iso_path": "E:\\汉化工程\\ea-psp-localization-kit\\work\\smoke_isos\\underground_rivals_smoke.iso",
+    "iso_sha256": "c84f9fb15483517e7826b20b390095c4dbd12938d1a1ee1af9edaf2cd84c5066",
+    "script_sha256": "5d30df2bf42624706f85854f4d50013b41c9986db18702d9738fa324e2a67538",
+    "bad_memory_access": 0,
+    "dvdumd_read_errors": 0,
+    "target_errors_clean": true,
+    "shots": [
+      {
+        "label": "01_boot",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\01_boot.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "02_after_start1",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\02_after_start1.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "03_after_cross1",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\03_after_cross1.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "04_title_or_prompt",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\04_title_or_prompt.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "05_title_fadein",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\05_title_fadein.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "06_title_zh",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\06_title_zh.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "07_menu1",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\07_menu1.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "08_menu2",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\08_menu2.png",
+        "mode": "vram_rgb565"
+      }
+    ],
+    "log_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\ppsspp.log"
+  },
+  "prostreet": {
+    "slug": "prostreet",
+    "expected_id": "ULAS42129",
+    "actual_id": "ULAS42129",
+    "title": "Need For Speed™ ProStreet",
+    "iso_path": "E:\\汉化工程\\ea-psp-localization-kit\\work\\smoke_isos\\prostreet_smoke.iso",
+    "iso_sha256": "7b0e3a5963c942b6354e7068c2a4207fb2f4914ede7e00158c6a1a6f56813020",
+    "script_sha256": "1a1d833c49550eb1366ffe9f1b0cb103d898de942b551a92d311948cad4f030a",
+    "bad_memory_access": 0,
+    "dvdumd_read_errors": 0,
+    "target_errors_clean": true,
+    "shots": [
+      {
+        "label": "01_savedata",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\01_savedata.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "02_after_dialog",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\02_after_dialog.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "03_psa_or_intro",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\03_psa_or_intro.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "04_title",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\04_title.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "05_after_title",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\05_after_title.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "06_menu1",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\06_menu1.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "07_menu2",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\07_menu2.png",
+        "mode": "vram_rgb565"
+      }
+    ],
+    "log_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\prostreet\\ppsspp.log"
+  },
+  "undercover": {
+    "slug": "undercover",
+    "expected_id": "ULUS10376",
+    "actual_id": "ULUS10376",
+    "title": "NEED FOR SPEED™ UNDERCOVER",
+    "iso_path": "E:\\汉化工程\\ea-psp-localization-kit\\work\\smoke_isos\\undercover_smoke.iso",
+    "iso_sha256": "ec49fb39da6e962b6041ff546793707cc0c921dbc8b8298857a77d380cae4217",
+    "script_sha256": "1a1d833c49550eb1366ffe9f1b0cb103d898de942b551a92d311948cad4f030a",
+    "bad_memory_access": 0,
+    "dvdumd_read_errors": 0,
+    "target_errors_clean": true,
+    "shots": [
+      {
+        "label": "01_savedata",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\01_savedata.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "02_logo",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\02_logo.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "03_after_psa",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\03_after_psa.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "04_title",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\04_title.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "05_title2",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\05_title2.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "06_menu1",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\06_menu1.png",
+        "mode": "vram_rgb565"
+      },
+      {
+        "label": "07_menu2",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\07_menu2.png",
+        "mode": "vram_rgb565"
+      }
+    ],
+    "log_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\ppsspp.log"
+  },
+  "shift": {
+    "slug": "shift",
+    "expected_id": "ULUS10462",
+    "actual_id": "ULUS10462",
+    "title": "Need for Speed™ Shift",
+    "iso_path": "E:\\汉化工程\\ea-psp-localization-kit\\work\\smoke_isos\\shift_smoke.iso",
+    "iso_sha256": "7bea76bbeeaf2472b98480f03e7ac431a493b97dfc905a8abe869b7c4bb216b8",
+    "script_sha256": "1a1d833c49550eb1366ffe9f1b0cb103d898de942b551a92d311948cad4f030a",
+    "bad_memory_access": 0,
+    "dvdumd_read_errors": 0,
+    "target_errors_clean": true,
+    "shots": [
+      {
+        "label": "01_lang",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\01_lang.png",
+        "mode": "vram_rgba8888"
+      },
+      {
+        "label": "02_after_lang",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\02_after_lang.png",
+        "mode": "vram_rgba8888"
+      },
+      {
+        "label": "03_psa",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\03_psa.png",
+        "mode": "vram_rgba8888"
+      },
+      {
+        "label": "04_title1",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\04_title1.png",
+        "mode": "vram_rgba8888"
+      },
+      {
+        "label": "05_title2",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\05_title2.png",
+        "mode": "vram_rgba8888"
+      },
+      {
+        "label": "06_after_title",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\06_after_title.png",
+        "mode": "vram_rgba8888"
+      },
+      {
+        "label": "07_menu1",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\07_menu1.png",
+        "mode": "vram_rgba8888"
+      },
+      {
+        "label": "08_menu2",
+        "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\08_menu2.png",
+        "mode": "vram_rgba8888"
+      }
+    ],
+    "log_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\shift\\ppsspp.log"
+  }
+}

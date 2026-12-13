@@ -1,0 +1,27 @@
+b'hud\\FontBootUp.viv\x00' 0x3b28a8 0x191d9c
+00191d8c move       $a0, $s0
+00191d90 jal        0x345040
+00191d94 mtc1       $a1, $f12
+00191d98 addiu      $s0, $sp, 0x64
+00191d9c lui        $a1, 0x3b
+00191da0 move       $a0, $s0
+00191da4 ori        $a2, $zero, 1
+00191da8 ori        $a3, $zero, 0x100
+00191dac move       $t0, $zero
+00191db0 jal        0x183c5c
+00191db4 addiu      $a1, $a1, 0x28a8
+00191db8 addiu      $s1, $sp, 0x24
+00191dbc lui        $a1, 0x3b
+00191dc0 lui        $a2, 0x3b
+00191dc4 move       $a0, $s1
+00191dc8 addiu      $a1, $a1, 0x28bc
+00191dcc jal        0x3376b0
+00191dd0 addiu      $a2, $a2, 0x28c4
+00191dd4 addiu      $a2, $sp, 0x20
+00191dd8 move       $a0, $s0
+00191ddc move       $a1, $s1
+00191de0 ori        $a3, $zero, 0x100
+00191de4 jal        0x184110
+00191de8 move       $t0, $zero
+00191dec lw         $a3, 0x20($sp)
+00191df0 lui        $a0, 0x3d

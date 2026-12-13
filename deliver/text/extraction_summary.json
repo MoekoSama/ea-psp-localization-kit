@@ -1,0 +1,215 @@
+[
+  {
+    "slug": "underground_rivals",
+    "disc_id": "ULUS10007",
+    "title": "Need For Speed™ Underground Rivals",
+    "json_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\text\\underground_rivals_text.json",
+    "tables": [
+      [
+        "main",
+        2461,
+        2367,
+        [
+          "en"
+        ]
+      ],
+      [
+        "trc_be2fe",
+        47,
+        47,
+        [
+          "en"
+        ]
+      ],
+      [
+        "trc_fe2be",
+        47,
+        47,
+        [
+          "en"
+        ]
+      ]
+    ],
+    "total_records": 2555,
+    "total_nonempty_en": 2461,
+    "roundtrip": "3/3 (string-exact)",
+    "duplicates_identical": true,
+    "duplicate_count": 0
+  },
+  {
+    "slug": "prostreet",
+    "disc_id": "ULAS42129",
+    "title": "Need For Speed™ ProStreet",
+    "json_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\text\\prostreet_text.json",
+    "tables": [
+      [
+        "main",
+        1993,
+        1980,
+        [
+          "en"
+        ]
+      ],
+      [
+        "trc_be2fe",
+        54,
+        54,
+        [
+          "en"
+        ]
+      ],
+      [
+        "trc_fe2be",
+        54,
+        54,
+        [
+          "en"
+        ]
+      ],
+      [
+        "netcore",
+        1083,
+        1083,
+        [
+          "en",
+          "de",
+          "en_gb",
+          "es",
+          "es_mx",
+          "fr",
+          "it",
+          "nl",
+          "pt"
+        ]
+      ]
+    ],
+    "total_records": 3184,
+    "total_nonempty_en": 3171,
+    "roundtrip": "12/12 (string-exact)",
+    "duplicates_identical": true,
+    "duplicate_count": 16
+  },
+  {
+    "slug": "undercover",
+    "disc_id": "ULUS10376",
+    "title": "NEED FOR SPEED™ UNDERCOVER",
+    "json_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\text\\undercover_text.json",
+    "tables": [
+      [
+        "main",
+        2411,
+        2363,
+        [
+          "en",
+          "cs",
+          "de",
+          "es",
+          "fr",
+          "hu",
+          "it",
+          "nl",
+          "pl",
+          "ru"
+        ]
+      ],
+      [
+        "trc",
+        23,
+        23,
+        [
+          "en",
+          "cs",
+          "de",
+          "es",
+          "es_mx",
+          "fr",
+          "hu",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pl",
+          "pt",
+          "ru",
+          "zh_tw"
+        ]
+      ],
+      [
+        "trc_fe2be",
+        21,
+        21,
+        [
+          "en",
+          "cs",
+          "de",
+          "es",
+          "es_mx",
+          "fr",
+          "hu",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pl",
+          "pt",
+          "ru",
+          "zh_tw"
+        ]
+      ],
+      [
+        "netcore",
+        909,
+        909,
+        [
+          "en",
+          "cs",
+          "de",
+          "es",
+          "fr",
+          "hu",
+          "it",
+          "nl",
+          "pl",
+          "ru",
+          "ja"
+        ]
+      ]
+    ],
+    "total_records": 3364,
+    "total_nonempty_en": 3316,
+    "roundtrip": "51/51 (string-exact)",
+    "duplicates_identical": true,
+    "duplicate_count": 18
+  },
+  {
+    "slug": "shift",
+    "disc_id": "ULUS10462",
+    "title": "Need for Speed™ Shift",
+    "json_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\text\\shift_text.json",
+    "tables": [
+      [
+        "main",
+        2245,
+        2221,
+        [
+          "en_us",
+          "en_uk",
+          "fr",
+          "es",
+          "de",
+          "it",
+          "nl",
+          "cs",
+          "pl",
+          "ru",
+          "ja"
+        ]
+      ]
+    ],
+    "total_records": 2245,
+    "total_nonempty_en": 2221,
+    "roundtrip": "11/11 (byte-exact) + Boot.cache (byte-exact)",
+    "duplicates_identical": true,
+    "duplicate_count": 1
+  }
+]

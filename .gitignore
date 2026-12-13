@@ -1,0 +1,23 @@
+# Original & candidate PSP game images (never commit proprietary ISOs)
+*.iso
+*.ISO
+*.cso
+*.CSO
+*.pbp
+*.PBP
+*.building
+
+# Working directories (decrypted EBOOTs, smoke ISOs, unpacked assets, PPSSPP binaries)
+work/
+
+# Runtime emulator scratch artifacts inside verification directory
+deliver/verification/ppsspp_smoke/*/memstick/
+deliver/verification/ppsspp_smoke/*/host.log
+
+# Python & OS scratch
+**/__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*

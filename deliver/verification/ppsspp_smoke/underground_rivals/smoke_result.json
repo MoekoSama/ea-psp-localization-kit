@@ -1,0 +1,55 @@
+{
+  "slug": "underground_rivals",
+  "expected_id": "ULUS10007",
+  "actual_id": "ULUS10007",
+  "title": "Need For Speed™ Underground Rivals",
+  "iso_path": "E:\\汉化工程\\ea-psp-localization-kit\\work\\smoke_isos\\underground_rivals_smoke.iso",
+  "iso_sha256": "c84f9fb15483517e7826b20b390095c4dbd12938d1a1ee1af9edaf2cd84c5066",
+  "script_sha256": "5d30df2bf42624706f85854f4d50013b41c9986db18702d9738fa324e2a67538",
+  "bad_memory_access": 0,
+  "dvdumd_read_errors": 0,
+  "target_errors_clean": true,
+  "shots": [
+    {
+      "label": "01_boot",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\01_boot.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "02_after_start1",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\02_after_start1.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "03_after_cross1",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\03_after_cross1.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "04_title_or_prompt",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\04_title_or_prompt.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "05_title_fadein",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\05_title_fadein.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "06_title_zh",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\06_title_zh.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "07_menu1",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\07_menu1.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "08_menu2",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\08_menu2.png",
+      "mode": "vram_rgb565"
+    }
+  ],
+  "log_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\underground_rivals\\ppsspp.log"
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "undercover",
+  "expected_id": "ULUS10376",
+  "actual_id": "ULUS10376",
+  "title": "NEED FOR SPEED™ UNDERCOVER",
+  "iso_path": "E:\\汉化工程\\ea-psp-localization-kit\\work\\smoke_isos\\undercover_smoke.iso",
+  "iso_sha256": "ec49fb39da6e962b6041ff546793707cc0c921dbc8b8298857a77d380cae4217",
+  "script_sha256": "1a1d833c49550eb1366ffe9f1b0cb103d898de942b551a92d311948cad4f030a",
+  "bad_memory_access": 0,
+  "dvdumd_read_errors": 0,
+  "target_errors_clean": true,
+  "shots": [
+    {
+      "label": "01_savedata",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\01_savedata.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "02_logo",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\02_logo.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "03_after_psa",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\03_after_psa.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "04_title",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\04_title.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "05_title2",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\05_title2.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "06_menu1",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\06_menu1.png",
+      "mode": "vram_rgb565"
+    },
+    {
+      "label": "07_menu2",
+      "path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\07_menu2.png",
+      "mode": "vram_rgb565"
+    }
+  ],
+  "log_path": "E:\\汉化工程\\ea-psp-localization-kit\\deliver\\verification\\ppsspp_smoke\\undercover\\ppsspp.log"
+}

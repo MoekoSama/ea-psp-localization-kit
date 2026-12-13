@@ -1,0 +1,384 @@
+--- 0x33e1f4
+0033e1f4 addiu      $sp, $sp, -0x190
+0033e1f8 sw         $s6, 0x174($sp)
+0033e1fc addiu      $s6, $zero, -1
+0033e200 sw         $s6, 0x158($sp)
+0033e204 sw         $s6, 0x154($sp)
+0033e208 sw         $s6, 0x150($sp)
+0033e20c sw         $s6, 0x14c($sp)
+0033e210 sw         $s6, 0x148($sp)
+0033e214 sw         $s6, 0x144($sp)
+0033e218 sw         $s6, 0x140($sp)
+0033e21c sw         $s6, 0x13c($sp)
+0033e220 sw         $s6, 0x138($sp)
+0033e224 sw         $s6, 0x134($sp)
+0033e228 sw         $s6, 0x130($sp)
+0033e22c sw         $s2, 0x164($sp)
+0033e230 sw         $s5, 0x170($sp)
+0033e234 sw         $fp, 0x17c($sp)
+0033e238 move       $fp, $a1
+0033e23c move       $s2, $a2
+0033e240 move       $s5, $a0
+0033e244 sw         $s6, 0x12c($sp)
+0033e248 sw         $s4, 0x16c($sp)
+0033e24c lui        $a1, 0x40
+0033e250 ori        $s4, $zero, 0
+0033e254 addiu      $a0, $sp, 0x24
+0033e258 sw         $s6, 0x128($sp)
+0033e25c ori        $a2, $zero, 0x34
+0033e260 sw         $s0, 0x15c($sp)
+0033e264 sw         $s1, 0x160($sp)
+0033e268 sw         $s3, 0x168($sp)
+0033e26c sw         $s7, 0x178($sp)
+0033e270 sw         $ra, 0x180($sp)
+0033e274 jal        0x3673d8
+0033e278 addiu      $a1, $a1, -0x5608
+0033e27c ori        $s1, $zero, 0
+0033e280 move       $s0, $sp
+0033e284 jal        0x3676a4
+0033e288 lw         $a0, 0x24($s0)
+0033e28c sw         $v0, 0x58($s0)
+0033e290 addiu      $s1, $s1, 1
+0033e294 sltiu      $a0, $s1, 0xd
+0033e298 bnez       $a0, 0x33e284
+0033e29c addiu      $s0, $s0, 4
+0033e2a0 ori        $a0, $zero, 0
+0033e2a4 ori        $a1, $zero, 0
+0033e2a8 ori        $s3, $zero, 1
+0033e2ac sltu       $a2, $a1, $s2
+0033e2b0 beqz       $a2, 0x33e358
+0033e2b4 sb         $a0, 0x125($sp)
+0033e2b8 ori        $a2, $zero, 1
+0033e2bc ori        $s7, $zero, 0xa
+0033e2c0 addu       $s0, $fp, $a1
+0033e2c4 lb         $a0, ($s0)
+0033e2c8 ori        $a3, $zero, 9
+0033e2cc beq        $a0, $a3, 0x33e2dc
+0033e2d0 addiu      $s1, $a1, 1
+0033e2d4 bnel       $s3, $a2, 0x33e32c
+0033e2d8 lb         $a0, ($s0)
+0033e2dc addiu      $a0, $zero, -1
+0033e2e0 bne        $s6, $a0, 0x33e328
+0033e2e4 ori        $s3, $zero, 0
+0033e2e8 subu       $a0, $s2, $a1
+0033e2ec addu       $a1, $fp, $a1
+0033e2f0 sw         $a0, 0x8c($sp)
+0033e2f4 sw         $a1, 0x90($sp)
+0033e2f8 addiu      $a0, $sp, 0x90
+0033e2fc addiu      $a1, $sp, 0x8c
+0033e300 addiu      $a2, $sp, 0x24
+0033e304 addiu      $a3, $sp, 0x58
+0033e308 addiu      $t1, $sp, 0x20
+0033e30c jal        0x33dddc
+0033e310 ori        $t0, $zero, 0xd
+0033e314 lw         $a0, 0x20($sp)
+0033e318 addiu      $a1, $zero, -1
+0033e31c beql       $a0, $a1, 0x33e32c
+0033e320 lb         $a0, ($s0)
+0033e324 move       $s6, $s4
+0033e328 lb         $a0, ($s0)
+0033e32c bne        $a0, $s7, 0x33e348
+0033e330 ori        $a2, $zero, 1
+0033e334 move       $a1, $s1
+0033e338 addiu      $s4, $s4, 1
+0033e33c move       $s3, $a2
+0033e340 b          0x33e350
+0033e344 sltu       $a0, $a1, $s2
+0033e348 move       $a1, $s1
+0033e34c sltu       $a0, $a1, $s2
+0033e350 bnez       $a0, 0x33e2c4
+0033e354 addu       $s0, $fp, $a1
+0033e358 addiu      $a0, $zero, -1
+0033e35c beq        $s6, $a0, 0x33e3b4
+0033e360 subu       $a0, $s4, $s6
+0033e364 addiu      $s0, $a0, -1
+0033e368 lui        $a2, 0x34
+0033e36c lui        $t0, 0x39
+0033e370 move       $a0, $s0
+0033e374 ori        $a1, $zero, 0x34
+0033e378 move       $a3, $zero
+0033e37c move       $t1, $zero
+0033e380 move       $t2, $zero
+0033e384 addiu      $a2, $a2, -0x207c
+0033e388 jal        0x3743e4
+0033e38c addiu      $t0, $t0, -0x12e0
+0033e390 sw         $v0, ($s5)
+0033e394 sw         $s0, 4($s5)
+0033e398 ori        $s1, $zero, 0
+0033e39c ori        $s0, $zero, 0
+0033e3a0 sltu       $t2, $s1, $s2
+0033e3a4 bnez       $t2, 0x33e3ec
+0033e3a8 ori        $a0, $zero, 0
+0033e3ac b          0x33e41c
+0033e3b0 ori        $a0, $zero, 1
+0033e3b4 sw         $zero, ($s5)
+0033e3b8 sw         $zero, 4($s5)
+0033e3bc lw         $s0, 0x15c($sp)
+0033e3c0 lw         $s1, 0x160($sp)
+0033e3c4 lw         $s2, 0x164($sp)
+0033e3c8 lw         $s3, 0x168($sp)
+0033e3cc lw         $s4, 0x16c($sp)
+0033e3d0 lw         $s5, 0x170($sp)
+0033e3d4 lw         $s6, 0x174($sp)
+0033e3d8 lw         $s7, 0x178($sp)
+0033e3dc lw         $fp, 0x17c($sp)
+0033e3e0 lw         $ra, 0x180($sp)
+0033e3e4 jr         $ra
+0033e3e8 addiu      $sp, $sp, 0x190
+0033e3ec ori        $a1, $zero, 0xa
+0033e3f0 addu       $a2, $fp, $s1
+0033e3f4 lb         $a2, ($a2)
+0033e3f8 beql       $a2, $a1, 0x33e400
+0033e3fc addiu      $a0, $a0, 1
+0033e400 beql       $a0, $s6, 0x33e41c
+0033e404 ori        $a0, $zero, 1
+0033e408 addiu      $s1, $s1, 1
+0033e40c sltu       $t2, $s1, $s2
+0033e410 bnez       $t2, 0x33e3f4
+0033e414 addu       $a2, $fp, $s1
+0033e418 ori        $a0, $zero, 1
+0033e41c beqz       $t2, 0x33e544
+0033e420 sb         $a0, 0x124($sp)
+0033e424 addiu      $s6, $sp, 0x98
+0033e428 addiu      $s4, $sp, 0x94
+0033e42c ori        $s7, $zero, 0xa
+0033e430 addu       $s3, $fp, $s1
+0033e434 lb         $a0, ($s3)
+0033e438 ori        $a1, $zero, 9
+0033e43c beq        $a0, $a1, 0x33e458
+0033e440 subu       $a1, $s2, $s1
+0033e444 lbu        $a0, 0x124($sp)
+0033e448 ori        $a1, $zero, 1
+0033e44c bnel       $a0, $a1, 0x33e51c
+0033e450 lb         $a0, ($s3)
+0033e454 subu       $a1, $s2, $s1
+--- 0x33fcf8
+0033fcf8 addiu      $sp, $sp, -0x30
+0033fcfc sw         $s0, 0x10($sp)
+0033fd00 sw         $s1, 0x14($sp)
+0033fd04 sw         $s2, 0x18($sp)
+0033fd08 sw         $s3, 0x1c($sp)
+0033fd0c sw         $s4, 0x20($sp)
+0033fd10 move       $s0, $t1
+0033fd14 move       $s1, $t0
+0033fd18 move       $s2, $a3
+0033fd1c move       $s3, $a2
+0033fd20 move       $s4, $a0
+0033fd24 sw         $s5, 0x24($sp)
+0033fd28 sw         $ra, 0x28($sp)
+0033fd2c jal        0x340084
+0033fd30 move       $s5, $a1
+0033fd34 jal        0x33fdac
+0033fd38 move       $a0, $s4
+0033fd3c sb         $s3, 0x28($s4)
+0033fd40 sw         $s5, 0x10($s4)
+0033fd44 sw         $s2, 0x14($s4)
+0033fd48 sw         $s0, 0x1c($s4)
+0033fd4c sw         $s1, 0x18($s4)
+0033fd50 jal        0x34010c
+0033fd54 move       $a0, $s4
+0033fd58 jal        0x33fe44
+0033fd5c move       $a0, $s4
+0033fd60 lw         $s0, 0x10($sp)
+0033fd64 lw         $s1, 0x14($sp)
+0033fd68 lw         $s2, 0x18($sp)
+0033fd6c lw         $s3, 0x1c($sp)
+0033fd70 lw         $s4, 0x20($sp)
+0033fd74 lw         $s5, 0x24($sp)
+0033fd78 lw         $ra, 0x28($sp)
+0033fd7c jr         $ra
+0033fd80 addiu      $sp, $sp, 0x30
+0033fd84 lwc1       $f12, ($a0)
+0033fd88 swc1       $f12, ($a1)
+0033fd8c lwc1       $f12, 4($a0)
+0033fd90 jr         $ra
+0033fd94 swc1       $f12, ($a2)
+0033fd98 lwc1       $f12, 8($a0)
+0033fd9c swc1       $f12, ($a1)
+0033fda0 lwc1       $f12, 0xc($a0)
+0033fda4 jr         $ra
+0033fda8 swc1       $f12, ($a2)
+0033fdac addiu      $sp, $sp, -0x30
+0033fdb0 sw         $s0, 0x10($sp)
+0033fdb4 move       $s0, $a0
+0033fdb8 lw         $a0, 0x1c($s0)
+0033fdbc sw         $s1, 0x14($sp)
+0033fdc0 sw         $s2, 0x18($sp)
+0033fdc4 sw         $s3, 0x1c($sp)
+0033fdc8 sw         $ra, 0x20($sp)
+0033fdcc beqz       $a0, 0x33fe28
+0033fdd0 lui        $s1, 2
+0033fdd4 ori        $s2, $zero, 0
+0033fdd8 addiu      $s1, $s1, -0x168
+0033fddc jal        0x33e1ec
+0033fde0 nop        
+0033fde4 sltu       $a0, $s2, $v0
+0033fde8 beqz       $a0, 0x33fe28
+0033fdec nop        
+0033fdf0 lw         $a0, 0x1c($s0)
+0033fdf4 jal        0x33e1bc
+0033fdf8 move       $a1, $s2
+0033fdfc move       $s3, $v0
+0033fe00 lw         $a0, 0x30($s3)
+0033fe04 beql       $a0, $zero, 0x33fe20
+0033fe08 addiu      $s2, $s2, 1
+0033fe0c lw         $a1, 4($s1)
+0033fe10 jalr       $a1
+0033fe14 nop        
+0033fe18 sw         $zero, 0x30($s3)
+0033fe1c addiu      $s2, $s2, 1
+0033fe20 b          0x33fddc
+0033fe24 lw         $a0, 0x1c($s0)
+0033fe28 lw         $s0, 0x10($sp)
+0033fe2c lw         $s1, 0x14($sp)
+0033fe30 lw         $s2, 0x18($sp)
+0033fe34 lw         $s3, 0x1c($sp)
+0033fe38 lw         $ra, 0x20($sp)
+0033fe3c jr         $ra
+0033fe40 addiu      $sp, $sp, 0x30
+0033fe44 addiu      $sp, $sp, -0x60
+0033fe48 sw         $s0, 0x38($sp)
+0033fe4c sw         $s2, 0x40($sp)
+0033fe50 lw         $s2, 0x1c($a0)
+0033fe54 move       $s0, $a0
+0033fe58 lui        $a0, 0x4f80
+0033fe5c swc1       $f20, 0x30($sp)
+0033fe60 sw         $s1, 0x3c($sp)
+0033fe64 sw         $s3, 0x44($sp)
+0033fe68 sw         $s5, 0x4c($sp)
+0033fe6c sw         $s6, 0x50($sp)
+0033fe70 sw         $s7, 0x54($sp)
+0033fe74 sw         $fp, 0x58($sp)
+0033fe78 mtc1       $a0, $f20
+0033fe7c ori        $s1, $zero, 0
+0033fe80 ori        $s3, $zero, 2
+0033fe84 addiu      $s5, $sp, 0x24
+0033fe88 addiu      $s6, $sp, 0x20
+0033fe8c addiu      $s7, $sp, 0x2c
+0033fe90 addiu      $fp, $sp, 0x28
+0033fe94 swc1       $f22, 0x34($sp)
+0033fe98 sw         $s4, 0x48($sp)
+0033fe9c sw         $ra, 0x5c($sp)
+0033fea0 jal        0x33e1ec
+0033fea4 move       $a0, $s2
+0033fea8 sltu       $a0, $s1, $v0
+0033feac beqz       $a0, 0x34004c
+0033feb0 nop        
+0033feb4 lw         $a0, 0x1c($s0)
+0033feb8 jal        0x33e1bc
+0033febc move       $a1, $s1
+0033fec0 move       $s2, $v0
+0033fec4 lw         $a0, 0x20($s2)
+0033fec8 lw         $a1, 0x24($s0)
+0033fecc sltu       $a1, $a0, $a1
+0033fed0 beql       $a1, $zero, 0x33ff04
+0033fed4 lw         $a0, 8($s2)
+0033fed8 lw         $a1, 0x20($s0)
+0033fedc sll        $a0, $a0, 2
+0033fee0 addu       $a0, $a1, $a0
+0033fee4 lw         $a0, ($a0)
+0033fee8 lw         $a1, 8($s2)
+0033feec sw         $a0, 0x28($s2)
+0033fef0 move       $a0, $a1
+0033fef4 mtc1       $a0, $f22
+0033fef8 lw         $a1, 0x18($s0)
+0033fefc b          0x33ff14
+0033ff00 cvt.s.w    $f22, $f22
+0033ff04 sw         $zero, 0x28($s2)
+0033ff08 mtc1       $a0, $f22
+0033ff0c lw         $a1, 0x18($s0)
+0033ff10 cvt.s.w    $f22, $f22
+0033ff14 bltzl      $a0, 0x33ff1c
+0033ff18 add.s      $f22, $f22, $f20
+0033ff1c beql       $a1, $zero, 0x33ff68
+0033ff20 lbu        $a1, 0x28($s0)
+0033ff24 lw         $a0, 0x28($s2)
+0033ff28 beql       $a0, $zero, 0x33ff68
+0033ff2c lbu        $a1, 0x28($s0)
+0033ff30 jal        0x63774
+0033ff34 nop        
+0033ff38 jal        0x343f7c
+0033ff3c move       $a0, $v0
+0033ff40 move       $a0, $v0
+0033ff44 lw         $a1, -4($a0)
+0033ff48 bnel       $a1, $s3, 0x33ff68
+0033ff4c lbu        $a1, 0x28($s0)
+0033ff50 lw         $a1, ($a0)
+0033ff54 lw         $a0, 8($a0)
+0033ff58 subu       $a0, $a0, $a1
+0033ff5c mtc1       $a0, $f22
+0033ff60 cvt.s.w    $f22, $f22
+0033ff64 lbu        $a1, 0x28($s0)
+0033ff68 beqz       $a1, 0x33ffdc
+0033ff6c lw         $a0, 0x10($s0)
+0033ff70 sb         $zero, 0x20($sp)
+0033ff74 sw         $zero, 0x24($sp)
+0033ff78 lw         $s4, 0x10($s2)
+0033ff7c jal        0x8952c
+0033ff80 ori        $a1, $zero, 2
+0033ff84 sltu       $a0, $s4, $v0
+0033ff88 beqz       $a0, 0x33ffc8
+0033ff8c ori        $s4, $zero, 0
+0033ff90 lw         $a0, 0x10($s0)
+0033ff94 jal        0x896ec
+0033ff98 lw         $a1, 0x10($s2)
+0033ff9c move       $s4, $v0
+0033ffa0 mov.s      $f12, $f22
+0033ffa4 lw         $a0, 0x14($s0)
+0033ffa8 move       $a1, $s4
+0033ffac move       $a2, $s5
+0033ffb0 jal        0x3412f4
+0033ffb4 move       $a3, $s6
+0033ffb8 lbu        $a0, 0x20($sp)
+0033ffbc bnel       $a0, $zero, 0x33ffcc
+0033ffc0 sw         $s4, 0x2c($s2)
+0033ffc4 sw         $zero, 0x24($sp)
+0033ffc8 sw         $s4, 0x2c($s2)
+0033ffcc lw         $a0, 0x24($sp)
+0033ffd0 sw         $a0, 0x30($s2)
+0033ffd4 b          0x340044
+0033ffd8 lw         $s2, 0x1c($s0)
+0033ffdc sb         $zero, 0x28($sp)
+0033ffe0 sw         $zero, 0x2c($sp)
+0033ffe4 lw         $s4, 0x10($s2)
+0033ffe8 jal        0x8952c
+0033ffec ori        $a1, $zero, 2
+0033fff0 sltu       $a0, $s4, $v0
+0033fff4 beqz       $a0, 0x340034
+0033fff8 ori        $s4, $zero, 0
+0033fffc lw         $a0, 0x10($s0)
+00340000 jal        0x896ec
+00340004 lw         $a1, 0x10($s2)
+00340008 move       $s4, $v0
+0034000c mov.s      $f12, $f22
+00340010 lw         $a0, 0x14($s0)
+00340014 move       $a1, $s4
+--- 0x9fdb8
+0009fdb8 addiu      $sp, $sp, -0x20
+0009fdbc lui        $a0, 0x3d
+0009fdc0 sw         $ra, 0x10($sp)
+0009fdc4 jal        0x9fa4c
+0009fdc8 lw         $a0, -0x588($a0)
+0009fdcc lw         $ra, 0x10($sp)
+0009fdd0 jr         $ra
+0009fdd4 addiu      $sp, $sp, 0x20
+0009fdd8 addiu      $sp, $sp, -0x40
+0009fddc sw         $s0, 0x20($sp)
+0009fde0 move       $s0, $a0
+0009fde4 lui        $a0, 0xf
+0009fde8 sw         $s1, 0x24($sp)
+0009fdec sw         $s2, 0x28($sp)
+0009fdf0 sw         $s3, 0x2c($sp)
+0009fdf4 sw         $ra, 0x30($sp)
+0009fdf8 bgez       $a1, 0x9fe10
+0009fdfc addiu      $a0, $a0, 0x4240
+0009fe00 ori        $a2, $zero, 0x2d
+0009fe04 sh         $a2, ($s0)
+0009fe08 negu       $a1, $a1
+0009fe0c addiu      $s0, $s0, 4
+0009fe10 ori        $s2, $zero, 0
+0009fe14 slt        $a2, $a1, $a0
+0009fe18 bnez       $a2, 0x9fe38
+0009fe1c ori        $s1, $zero, 0
+0009fe20 div        $zero, $a1, $a0
+0009fe24 mflo       $s2
