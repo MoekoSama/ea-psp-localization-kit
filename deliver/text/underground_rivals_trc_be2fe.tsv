@@ -1,48 +1,48 @@
 ﻿stable_id	index	hash	en	zh	controls
-underground_rivals/trc_be2fe/0000_98F34C05	0	98F34C05	FILE SIZE		
-underground_rivals/trc_be2fe/0001_1DCAA4DE	1	1DCAA4DE	FILES		
-underground_rivals/trc_be2fe/0002_2FA4332D	2	2FA4332D	LAST SAVE		
-underground_rivals/trc_be2fe/0003_11F27441	3	11F27441	Corrupt		
-underground_rivals/trc_be2fe/0004_47143367	4	47143367	DELETE %s		%s
-underground_rivals/trc_be2fe/0005_75D28A52	5	75D28A52	LOAD %s		%s
-underground_rivals/trc_be2fe/0006_03D052FC	6	03D052FC	New		
-underground_rivals/trc_be2fe/0007_E6FE77A1	7	E6FE77A1	SAVE %s		%s
-underground_rivals/trc_be2fe/0008_251C250D	8	251C250D	Cancel		
-underground_rivals/trc_be2fe/0009_7D6FF371	9	7D6FF371	Cancel format?		
-underground_rivals/trc_be2fe/0010_FCF8C4A8	10	FCF8C4A8	Cancel load?		
-underground_rivals/trc_be2fe/0011_0C0C8C99	11	0C0C8C99	Memory Stick™ error! Please check Memory Stick™ and try again. 		
-underground_rivals/trc_be2fe/0012_955ED6D2	12	955ED6D2	The Memory Stick™ was removed.		
-underground_rivals/trc_be2fe/0013_DB7A5FC7	13	DB7A5FC7	The Memory Stick™ was removed. Do you wish to retry? 		
-underground_rivals/trc_be2fe/0014_D8A76CF9	14	D8A76CF9	Checking Memory Stick™. Do not remove the Memory Stick™ or reset/switch off the console.		
-underground_rivals/trc_be2fe/0015_C9799AC3	15	C9799AC3	Are you sure you want to delete this save game?		
-underground_rivals/trc_be2fe/0016_F7A58C9E	16	F7A58C9E	Delete failed!		
-underground_rivals/trc_be2fe/0017_0341E292	17	0341E292	Delete Successful.		
-underground_rivals/trc_be2fe/0018_0999310F	18	0999310F	Deleting data from Memory Stick™.  Do not remove Memory Stick™, or reset/switch off the console.		
-underground_rivals/trc_be2fe/0019_67DF517E	19	67DF517E	Deleting data from Memory Stick™.  Do not remove Memory Stick™ or reset/switch off the console.		
-underground_rivals/trc_be2fe/0020_EF3D7DB9	20	EF3D7DB9	Are you sure you want to format Memory Stick™ ?		
-underground_rivals/trc_be2fe/0021_F3052414	21	F3052414	Format failed. An error occurred while formatting the Memory Stick™. Do you wish to continue the game without saving? 		
-underground_rivals/trc_be2fe/0022_6A9468C8	22	6A9468C8	Format Successful.		
-underground_rivals/trc_be2fe/0023_70EBB745	23	70EBB745	Formatting Memory Stick™. Do not remove Memory Stick™ or reset/switch off the console. 		
-underground_rivals/trc_be2fe/0024_857B840E	24	857B840E	Load failed. Save game data on Memory Stick™  appears to be corrupt.		
-underground_rivals/trc_be2fe/0025_D6C180CB	25	D6C180CB	Load failed!		
-underground_rivals/trc_be2fe/0026_0A4DE031	26	0A4DE031	No <game title> save data present on Memory Stick™.		<game title>
-underground_rivals/trc_be2fe/0027_C5DC5C5F	27	C5DC5C5F	Load Successful.		
-underground_rivals/trc_be2fe/0028_CC33AADC	28	CC33AADC	Loading data from Memory Stick™. Do not remove the Memory Stick™ or reset/switch off the console.		
-underground_rivals/trc_be2fe/0029_7CE94D44	29	7CE94D44	No		
-underground_rivals/trc_be2fe/0030_393D2C5D	30	393D2C5D	No Memory Stick™ inserted.		
-underground_rivals/trc_be2fe/0031_7CE94D61	31	7CE94D61	OK		
-underground_rivals/trc_be2fe/0032_82D2906A	32	82D2906A	Are you sure you want to overwrite save game data? 		
-underground_rivals/trc_be2fe/0033_BE2D9FBA	33	BE2D9FBA	Save Failed. An error occurred while saving game data to the Memory Stick™. Do you wish to continue the game without saving? 		
-underground_rivals/trc_be2fe/0034_061373D3	34	061373D3	The Memory Stick™ is unformatted. Format Memory Stick™? 		
-underground_rivals/trc_be2fe/0035_098FC863	35	098FC863	Insufficient space on the Memory Stick™. Insert a Memory Stick™ with at least %2 KB of free space. Retry?		%2
-underground_rivals/trc_be2fe/0036_AD0E9387	36	AD0E9387	No Memory Stick™ inserted. Do you want to continue the game without saving?		
-underground_rivals/trc_be2fe/0037_9ACC592E	37	9ACC592E	Save Successful.		
-underground_rivals/trc_be2fe/0038_A123A7AB	38	A123A7AB	Saving data to Memory Stick™. Do not remove Memory Stick™ or reset/switch off the console. 		
-underground_rivals/trc_be2fe/0039_CBB950E3	39	CBB950E3	System was put in sleep mode. Please load again.		
-underground_rivals/trc_be2fe/0040_CBBCEEB2	40	CBBCEEB2	System was put in sleep mode. Please save again.		
-underground_rivals/trc_be2fe/0041_3F9CFFDE	41	3F9CFFDE	An Autosave feature is available. Do you want to enable the Autosave feature? 		
-underground_rivals/trc_be2fe/0042_E3479F82	42	E3479F82	Insufficient space on the Memory Stick™. Insert a Memory Stick™ with at least %2 KB of free space. Do you want to start? 		%2
-underground_rivals/trc_be2fe/0043_EBBACDC1	43	EBBACDC1	Are you sure you want to continue without the Autosave feature? Caution! If you choose to do so, your progress and settings will not be saved automatically.		
-underground_rivals/trc_be2fe/0044_ADA898E6	44	ADA898E6	No Memory Stick™ inserted. If you wish to save game data, insert a Memory Stick™ with at least %2KB of free space. Do you want to start? 		%2
-underground_rivals/trc_be2fe/0045_9497D509	45	9497D509	The Memory Stick™  is unformatted.                                                                      		
-underground_rivals/trc_be2fe/0046_1A132398	46	1A132398	Yes 		
+underground_rivals/trc_be2fe/0000_98F34C05	0	98F34C05	FILE SIZE	文件大小	
+underground_rivals/trc_be2fe/0001_1DCAA4DE	1	1DCAA4DE	FILES	文件	
+underground_rivals/trc_be2fe/0002_2FA4332D	2	2FA4332D	LAST SAVE	上次保存	
+underground_rivals/trc_be2fe/0003_11F27441	3	11F27441	Corrupt	已损坏	
+underground_rivals/trc_be2fe/0004_47143367	4	47143367	DELETE %s	删除 %s	%s
+underground_rivals/trc_be2fe/0005_75D28A52	5	75D28A52	LOAD %s	读取 %s	%s
+underground_rivals/trc_be2fe/0006_03D052FC	6	03D052FC	New	新建	
+underground_rivals/trc_be2fe/0007_E6FE77A1	7	E6FE77A1	SAVE %s	保存 %s	%s
+underground_rivals/trc_be2fe/0008_251C250D	8	251C250D	Cancel	取消	
+underground_rivals/trc_be2fe/0009_7D6FF371	9	7D6FF371	Cancel format?	取消格式化？	
+underground_rivals/trc_be2fe/0010_FCF8C4A8	10	FCF8C4A8	Cancel load?	取消读取？	
+underground_rivals/trc_be2fe/0011_0C0C8C99	11	0C0C8C99	Memory Stick™ error! Please check Memory Stick™ and try again. 	Memory Stick™出错！请检查Memory Stick™后重试。	
+underground_rivals/trc_be2fe/0012_955ED6D2	12	955ED6D2	The Memory Stick™ was removed.	Memory Stick™已被拔出。	
+underground_rivals/trc_be2fe/0013_DB7A5FC7	13	DB7A5FC7	The Memory Stick™ was removed. Do you wish to retry? 	Memory Stick™已被拔出。是否重试？	
+underground_rivals/trc_be2fe/0014_D8A76CF9	14	D8A76CF9	Checking Memory Stick™. Do not remove the Memory Stick™ or reset/switch off the console.	正在检查Memory Stick™。请勿拔出Memory Stick™、重启或关闭主机。	
+underground_rivals/trc_be2fe/0015_C9799AC3	15	C9799AC3	Are you sure you want to delete this save game?	确定要删除此存档吗？	
+underground_rivals/trc_be2fe/0016_F7A58C9E	16	F7A58C9E	Delete failed!	删除失败！	
+underground_rivals/trc_be2fe/0017_0341E292	17	0341E292	Delete Successful.	删除成功。	
+underground_rivals/trc_be2fe/0018_0999310F	18	0999310F	Deleting data from Memory Stick™.  Do not remove Memory Stick™, or reset/switch off the console.	正在从Memory Stick™删除数据。请勿拔出Memory Stick™、重启或关闭主机。	
+underground_rivals/trc_be2fe/0019_67DF517E	19	67DF517E	Deleting data from Memory Stick™.  Do not remove Memory Stick™ or reset/switch off the console.	正在从Memory Stick™删除数据。请勿拔出Memory Stick™、重启或关闭主机。	
+underground_rivals/trc_be2fe/0020_EF3D7DB9	20	EF3D7DB9	Are you sure you want to format Memory Stick™ ?	确定要格式化Memory Stick™吗？	
+underground_rivals/trc_be2fe/0021_F3052414	21	F3052414	Format failed. An error occurred while formatting the Memory Stick™. Do you wish to continue the game without saving? 	格式化失败。格式化Memory Stick™时发生错误。是否在不保存的情况下继续游戏？	
+underground_rivals/trc_be2fe/0022_6A9468C8	22	6A9468C8	Format Successful.	格式化成功。	
+underground_rivals/trc_be2fe/0023_70EBB745	23	70EBB745	Formatting Memory Stick™. Do not remove Memory Stick™ or reset/switch off the console. 	正在格式化Memory Stick™。请勿拔出Memory Stick™、重启或关闭主机。	
+underground_rivals/trc_be2fe/0024_857B840E	24	857B840E	Load failed. Save game data on Memory Stick™  appears to be corrupt.	读取失败。Memory Stick™上的存档数据似乎已损坏。	
+underground_rivals/trc_be2fe/0025_D6C180CB	25	D6C180CB	Load failed!	读取失败！	
+underground_rivals/trc_be2fe/0026_0A4DE031	26	0A4DE031	No <game title> save data present on Memory Stick™.	Memory Stick™上没有<game title>的存档数据。	<game title>
+underground_rivals/trc_be2fe/0027_C5DC5C5F	27	C5DC5C5F	Load Successful.	读取成功。	
+underground_rivals/trc_be2fe/0028_CC33AADC	28	CC33AADC	Loading data from Memory Stick™. Do not remove the Memory Stick™ or reset/switch off the console.	正在从Memory Stick™读取数据。请勿拔出Memory Stick™、重启或关闭主机。	
+underground_rivals/trc_be2fe/0029_7CE94D44	29	7CE94D44	No	否	
+underground_rivals/trc_be2fe/0030_393D2C5D	30	393D2C5D	No Memory Stick™ inserted.	未插入Memory Stick™。	
+underground_rivals/trc_be2fe/0031_7CE94D61	31	7CE94D61	OK	确定	
+underground_rivals/trc_be2fe/0032_82D2906A	32	82D2906A	Are you sure you want to overwrite save game data? 	确定要覆盖存档数据吗？	
+underground_rivals/trc_be2fe/0033_BE2D9FBA	33	BE2D9FBA	Save Failed. An error occurred while saving game data to the Memory Stick™. Do you wish to continue the game without saving? 	保存失败。将数据保存至Memory Stick™时发生错误。是否在不保存的情况下继续游戏？	
+underground_rivals/trc_be2fe/0034_061373D3	34	061373D3	The Memory Stick™ is unformatted. Format Memory Stick™? 	Memory Stick™尚未格式化。是否格式化Memory Stick™？	
+underground_rivals/trc_be2fe/0035_098FC863	35	098FC863	Insufficient space on the Memory Stick™. Insert a Memory Stick™ with at least %2 KB of free space. Retry?	Memory Stick™空间不足。请插入至少有%2 KB可用空间的Memory Stick™。是否重试？	%2
+underground_rivals/trc_be2fe/0036_AD0E9387	36	AD0E9387	No Memory Stick™ inserted. Do you want to continue the game without saving?	未插入Memory Stick™。是否在不保存的情况下继续游戏？	
+underground_rivals/trc_be2fe/0037_9ACC592E	37	9ACC592E	Save Successful.	保存成功。	
+underground_rivals/trc_be2fe/0038_A123A7AB	38	A123A7AB	Saving data to Memory Stick™. Do not remove Memory Stick™ or reset/switch off the console. 	正在保存数据至Memory Stick™。请勿拔出Memory Stick™、重启或关闭主机。	
+underground_rivals/trc_be2fe/0039_CBB950E3	39	CBB950E3	System was put in sleep mode. Please load again.	系统曾进入休眠模式。请重新读取。	
+underground_rivals/trc_be2fe/0040_CBBCEEB2	40	CBBCEEB2	System was put in sleep mode. Please save again.	系统曾进入休眠模式。请重新保存。	
+underground_rivals/trc_be2fe/0041_3F9CFFDE	41	3F9CFFDE	An Autosave feature is available. Do you want to enable the Autosave feature? 	本游戏支持自动保存功能。是否启用自动保存？	
+underground_rivals/trc_be2fe/0042_E3479F82	42	E3479F82	Insufficient space on the Memory Stick™. Insert a Memory Stick™ with at least %2 KB of free space. Do you want to start? 	Memory Stick™空间不足。请插入至少有%2 KB可用空间的Memory Stick™。是否开始游戏？	%2
+underground_rivals/trc_be2fe/0043_EBBACDC1	43	EBBACDC1	Are you sure you want to continue without the Autosave feature? Caution! If you choose to do so, your progress and settings will not be saved automatically.	确定要在不启用自动保存的情况下继续吗？注意！若如此选择，您的进度与设置将不会自动保存。	
+underground_rivals/trc_be2fe/0044_ADA898E6	44	ADA898E6	No Memory Stick™ inserted. If you wish to save game data, insert a Memory Stick™ with at least %2KB of free space. Do you want to start? 	未插入Memory Stick™。如需保存游戏数据，请插入至少有%2KB可用空间的Memory Stick™。是否开始游戏？	%2
+underground_rivals/trc_be2fe/0045_9497D509	45	9497D509	The Memory Stick™  is unformatted.                                                                      	Memory Stick™尚未格式化。	
+underground_rivals/trc_be2fe/0046_1A132398	46	1A132398	Yes 	是	
