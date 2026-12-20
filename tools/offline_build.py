@@ -18,8 +18,8 @@ from screen_fixes import screen_rows, subtitle_gate
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / 'work'
-OUT = Path('D:/极品飞车系列/CHS-Offline-R3')
-STAGE = WORK/'offline_r3'
+OUT = Path('D:/极品飞车系列/CHS-Offline-R4')
+STAGE = WORK/'offline_r4'
 PUHUI = Path('E:/Codex/AC1-X360-Localization/AC1_X360_运行审计/subtitle-repair/work/AlibabaPuHuiTi-3-65-Medium.otf')
 OUT.mkdir(exist_ok=True)
 PREFIX = 'psp_game/usrdir/'
@@ -101,7 +101,7 @@ def chars(texts):
     return sorted({c for s in texts for c in s if c.isprintable() and not c.isspace()})
 
 
-def make_font(name, raw, texts, size, bold=False):
+def make_font(name, raw, texts, size, bold=False, min_y=0, max_lh=None, rise=0):
     needed = chars(texts)
     for px in range(size, 9, -1):
         font = ImageFont.truetype(str(PUHUI if bold else smoke.SIMSUN), px)
@@ -116,13 +116,15 @@ def make_font(name, raw, texts, size, bold=False):
             elif not mask.getbbox() or bytes(mask) == missing:
                 overrides[c] = fallback
         line_height = fc.parse_fntm_full(raw)['line_h']
+        lh_ovr = max_lh if max_lh is not None else max(line_height, px+2)
         blob, stats = fc.rebuild_with_charset(raw, needed, font, pad=1, center_to_caps=True, font_overrides=overrides,
-                                              line_h_override=max(line_height, px+2),
-                                              min_new_ink_y=0,
+                                              line_h_override=lh_ovr,
+                                              min_new_ink_y=min_y,
+                                              heading_rise=rise,
                                               fallback_font=fallback)
         if stats['tex_h'] <= 512:
             smoke.verify_font_coverage(name, texts, {name: blob})
-            print(name, len(raw), len(blob), px, stats['tex_h'])
+            print(name, len(raw), len(blob), px, stats['tex_h'], f'min_y={min_y}')
             return blob
     raise ValueError(name)
 
@@ -161,9 +163,9 @@ def shift(src, stream, fm, rows, out):
                                    width=int(right-left-4),height=int(bottom-top-4)))
     dialog=max((r for r in fields if r['asset']=='frontend/c_dialog.arena'),key=lambda r:r['height'])
     chosen={r['stable_id']:dict(dialog,via='category',face='JapanFont') for r in rows
-            if re.search('确认|确定|是否|请勿|失败|无法|自动保存|已损坏|断开连接',r['zh'])}
+            if re.search('确认|确定|是否|请勿|失败|无法|自动保存|已损坏|断开连接|记忆棒|光盘|休眠|涂装|被移除|已打开',r['zh'])}
     (STAGE/'shift/boxes.json').write_text(json.dumps(dict(fields=fields,selected=chosen)),encoding='utf8')
-    texts, audit = layout(rows, glyphs, 340, '\r\n', boxes=chosen)
+    texts, audit = layout(rows, glyphs, 284, '\r\n', boxes=chosen)
     movie = (WORK/'bug_review/tour.pmf').read_bytes()
     smoke.build_shift(translated=texts, font=font, output=out, intro=movie)
     from shift_intro import CUES, stamp
@@ -233,20 +235,35 @@ def ea(slug, src, f, fm, tables, out, stage):
     if ur:
         names = ['fsblack14','fsblack18','transmission18','franklingothicdemi11']
     elif pro:
-        names = ['nfs4_body_11','nfs4_selection_13','nfs4_title_15','hd13','bd11']
+        names = ['nfs4_body_11','nfs4_selection_13','nfs4_title_15','nfs4_info_9','hd13','bd11']
     else:
         names = ['myriadpro-regular12','myriadpro-bold15','myriadpro-regular20']
     repl = {}
     for i, stem in enumerate(names):
         name = stem + '.mfn'
-        bold = i > 0 and stem not in ('bd11','franklingothicdemi11')
+        if pro and stem == 'nfs4_info_9':
+            # Dedicated compact 10px PuHui for ProStreet Nfs4_info_9 (HUD M_Gate '检查点' above '/9' + TrackSelect header)
+            repl[name] = make_font(name, rf[name], core, 10, bold=True, min_y=-2, max_lh=10, rise=1)
+            continue
+        bold = i > 0 and stem not in ('bd11','franklingothicdemi11','nfs4_info_9')
+        min_y = (-2 if pro and stem == 'nfs4_body_11' else
+                 -1 if pro and stem in ('nfs4_selection_13','nfs4_title_15') else 0)
         if stem in subtitle_faces:
-            repl[name] = make_font(name, rf[name], core + subs, 12, stem == 'myriadpro-bold15')
+            repl[name] = make_font(name, rf[name], core + subs, 12, stem == 'myriadpro-bold15', min_y=min_y)
         else:
-            repl[name] = make_font(name, rf[name], core, 13 if bold else 12, bold)
+            repl[name] = make_font(name, rf[name], core, 13 if bold else 12, bold, min_y=min_y)
     if not ur:
         sample = WORK/'smoke_assets'/slug/'USRDIR'/front
-        repl['fonttable.txt'] = members(sample.read_bytes())['fonttable.txt']
+        ft_txt = members(sample.read_bytes())['fonttable.txt'].decode('latin1')
+        if pro:
+            # Route Nfs4_info_9 to our dedicated 10px Nfs4_info_9.mfn so TrackSelect header centers cleanly!
+            lines = []
+            for ln in ft_txt.splitlines(True):
+                if ln.lstrip().lower().startswith('nfs4_info_9,'):
+                    ln = 'Nfs4_info_9,\t\t9,\tNfs4_info_9,\t\t9,\t1.0, 4.0,\t1.0, 1.0,\t0.0, 0.0,\t0\r\n'
+                lines.append(ln)
+            ft_txt = ''.join(lines)
+        repl['fonttable.txt'] = ft_txt.encode('latin1')
     pack(front, repl)
     if ur:
         pack(front.replace('fe2be','be2fe'), repl)
@@ -258,13 +275,19 @@ def ea(slug, src, f, fm, tables, out, stage):
     faces={k:{r['ch']:r for r in fc.parse_fntm_full(v)['recs']} for k,v in repl.items() if k.endswith('.mfn')}
     path = 'hud/loadingbootup.viv' if ur else 'hud/fontbootup.viv'
     fb = members(read(path))
-    bn = (names[:2] if ur else names+['nfs4_info_9','nfs4_oblique_11'] if pro
+    bn = (names[:2] if ur else names+['nfs4_oblique_11'] if pro
           else names+['myriadpro-regular14','myriadpro-regular15'])
     changes = {}
     for stem in bn:
         key = stem+'.mfn'
+        if pro and stem == 'nfs4_info_9':
+            # HUD RaceStatus font_id=3 (M_Gate '检查点'): keep ink bottom <= 8 so it clears yellow '/9' at y=9!
+            changes[key] = make_font('boot/'+key, fb[key], core, 10, bold=True, min_y=-2, max_lh=10, rise=1)
+            continue
         corpus = core + (subs if stem in subtitle_faces else [])
-        changes[key] = make_font('boot/'+key, fb[key], corpus, 12, stem in ('myriadpro-bold15','nfs4_title_15'))
+        min_y = (-2 if pro and stem in ('nfs4_body_11','nfs4_oblique_11') else
+                 -1 if pro and stem in ('nfs4_selection_13','nfs4_title_15') else 0)
+        changes[key] = make_font('boot/'+key, fb[key], corpus, 12, stem in ('myriadpro-bold15','nfs4_title_15'), min_y=min_y)
     pack(path, changes)
     hud = 'hud/hudenglish.viv' if ur else 'hud/copy1/'+('hudeng_us.viv' if pro else 'hudenglish.viv')
     hud_fonts = members(read(hud))
@@ -287,7 +310,8 @@ def ea(slug, src, f, fm, tables, out, stage):
             mapping = {r['ch']:r for r in fc.parse_fntm_full(font)['recs']}
         else:
             mapping = body_map
-        texts, metrics = layout(table['strings'], mapping, 276 if name == 'main' else 252, '\n',boxes=chosen,faces=faces if name!='netcore' else None)
+        default_cap = (212 if pro else 202) if name == 'main' else 252
+        texts, metrics = layout(table['strings'], mapping, default_cap, '\n',boxes=chosen,faces=faces if name!='netcore' else None)
         audit.extend(metrics)
         patch[k] = ext.build_ea_loc(parsed, texts)
         assert ext.parse_ea_loc(patch[k])['rows'] == texts

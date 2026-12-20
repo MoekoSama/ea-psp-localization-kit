@@ -546,8 +546,8 @@ def rebuild_neko_font_with_charset(
         old_to_new_gi[old_gi] = new_gi
         w, h = int(round(g["w"])), int(round(g["h"]))
         if w > 0 and h > 0:
-            x0 = int(round(g["x"]))
-            # Neko stores atlas BASELINE Y in g["y"], so top pixel row is g["y"] - g["yb"].
+            # Neko stores atlas PEN ORIGIN in (g["x"], g["y"]), so ink box is [x+xb, y-yb]..[+w, +h].
+            x0 = int(round(g["x"] + g["xb"]))
             y0 = int(round(g["y"] - g["yb"]))
             tile_a = np.zeros((h, w), dtype=np.uint8)
             sx0, sy0 = max(0, x0), max(0, y0)
@@ -601,10 +601,9 @@ def rebuild_neko_font_with_charset(
         elif cp >= 0x2E80 and h > 0:
             # Uniform baseline shift preserves each glyph's natural optical vertical position
             yb_adj = float(yb + cjk_yb_delta)
-            # Neko also uses the bearing for atlas sampling. A half-em
-            # offset clips the opening book-title mark at a line boundary.
+            # Keep opening fullwidth marks flush-left; all other glyphs use g["x"] = cx - xb for exact sampling.
             xb_adj = 0.0 if ch in '《〈「『【（' else max(0.0, float(xb))
-            adv_adj = float(w + 1) if ch in '《〈「『【（》〉」』】）' else max(float(w + 1), float(adv))
+            adv_adj = float(w + 1) if ch in '《〈「『【（》〉」』】）' else max(float(w) + xb_adj + 1.0, float(adv))
         else:
             yb_adj = float(yb)
             xb_adj = float(xb)
@@ -635,8 +634,9 @@ def rebuild_neko_font_with_charset(
             row_h = 0
         assert cy + h + pad <= tex_h, f"Neko atlas overflow ({tex_w}x{tex_h}) at glyph #{gi} ({len(glyph_tiles)} total)"
         atlas_alpha[cy : cy + h, cx : cx + w] = tile
-        g["x"] = float(cx)
-        g["y"] = float(cy + g["yb"])  # Neko stores atlas baseline Y (top = y - yb)!
+        # Neko samples atlas at (g["x"] + g["xb"], g["y"] - g["yb"]), so store atlas pen origin!
+        g["x"] = float(cx - g["xb"])
+        g["y"] = float(cy + g["yb"])
         g["w"] = float(w)
         g["h"] = float(h)
         cx += w + pad
@@ -663,12 +663,20 @@ def rebuild_neko_font_with_charset(
         tfmt=target_tfmt, line_h_override=line_h_override,
     )
 
-    # Mandatory roundtrip verification
+    # Mandatory roundtrip verification (including exact Neko (x+xb, y-yb) sampling bounds!)
     rep = parse_neko_font(blob)
     assert len(rep["glyphs"]) == len(out_glyphs)
     assert len(rep["cmap"]) == len(out_cmap)
     assert rep["tex_w"] == tex_w and rep["tex_h"] == final_th
     assert np.array_equal(rep["atlas"], atlas_idx)
+    for g in rep["glyphs"]:
+        gw, gh = int(round(g["w"])), int(round(g["h"]))
+        if gw > 0 and gh > 0:
+            gx0 = int(round(g["x"] + g["xb"]))
+            gy0 = int(round(g["y"] - g["yb"]))
+            assert 0 <= gx0 and gx0 + gw <= tex_w and 0 <= gy0 and gy0 + gh <= final_th, (
+                f"Neko glyph out of atlas bounds: idx={g['index']} ({gx0},{gy0},{gw},{gh})"
+            )
 
     stats = {
         "name": tpl["name"],

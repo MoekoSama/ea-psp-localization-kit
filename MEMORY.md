@@ -60,3 +60,20 @@
 - tools/apt_boxes.py 解析编辑文本记录及 $ 标签，哈希从 -1 开始，每字符乘 33 加码点，区分大小写。文本框局部坐标与背景贴图尺寸不同。293 条按键绑定，674 条按类别推定，仍有 364 条自动折行使用默认宽度。动态裁切、语言切换、PSP-1000 内存峰值未实测。
 - 复核用 tools/offline_verify.py、tools/screen_verify.py、tools/audit_r2.py --r3、tools/r3_report.py。结果见 docs/NFS4-R3-Repair.md。未启动模拟器。
 两作离线修订见 docs/NFS2-Repair.md，输出 D:/极品飞车系列/CHS-Offline-NFS2。输入哈希锁定 Carbon v17 和 MW510 v12。按 tools/nfs2_repair.py、tools/nfs2_boxes.py 顺序构建复测，377 个已测中文控件未超宽。固定池未改，住宅区死机未复现，勿标记已解决。
+
+## 2026-12-20 R4 修订（截图 Bug + EBOOT 分析 + 四作全局排版）
+
+- 交付 D:/极品飞车系列/CHS-Offline-R4/，保留 R3 不动，详见 docs/NFS4-R4-Repair.md。
+- **Shift Neko 图集原点对称定律**：`Neko cBitmapFont` 的 `(g.x, g.y)` 是图集笔触原点，采样区为 `[x+xb, y-yb]..[+w, +h]`。已修正 `tools/shift_codec.py` 与 `tools/build_all_fonts.py`，并在 `tools/screen_verify.py` 加入 `x+xb` 1px 透明留白门禁，彻底消除全字库 92 个 `xb>0` 汉字/标点（如“时/自/闪/：/！”）左侧截断。
+- **ProStreet 纵坐标与 HUD 检查点重叠**：`prostreet_boot.bin` (`0x1aa438`) 证实赛中 HUD `M_Gate`（检查点）使用 `font_id=3` (`Nfs4_info_9`，原版 7px 高，位于黄色 `/9` `y=9` 上方)。已将 `Nfs4_body_11`/`Nfs4_oblique_11` 改为 `min_y=-2`、`Nfs4_selection_13`/`Nfs4_title_15` 改为 `min_y=-1`，并在 `realfonts.viv` 与 `hud/fontbootup.viv` 启用专用 `10px` 普惠体 `Nfs4_info_9.mfn`（`min_y=-2, rise=1`，全字表 `yoff+h <= 9`，检查点底边 6..7 严格清出 `/9`），`FontTable.txt` 同步独立路由。
+- **EBOOT 与同场景测宽**：`undercover_boot.bin` (`0x146320`, `0x44da30..0x44da48`) 实锤读取提示黑框 240×130、内文宽 `220.0 px`（26 条 `M_Circuit_Tut` 等提示，按 210px 排版）；`MapCity01..03.big` EditText 200px / `MapCity03.msh` 分隔线 219px（15 条 `M_Event_Info_*` 按 192px 排版）；`ProStreet welcome.big` 239px（生涯欢迎/提示组按 230px 排版）；`tools/r4_copy.json` 补译 Undercover `1026`/`1778` `KM/H -> 公里/时`。四作默认回退宽同步收紧（UR/UC `202`、ProStreet `212`、Shift `284`）。
+- **验证**：`offline_verify.py`、50 槽位 `screen_verify.py` 与隔离 PPSSPP（PSP-1000 32 MB + 音频开启）四作冷启动均通过（`bad_mem=0`, `umd_err=0`，截图确认 Shift “时/自/闪/需”零截断及 ProStreet 主菜单中英齐平）；赛中 HUD、地图/读取页及实体 PSP 长时压测待用户使用 R4 镜像抽测确认。
+
+## 2026-12-20 两作 R2 深度排查与修订（Carbon OTC & MW510）
+
+- 交付 `D:/极品飞车系列/CHS-Offline-NFS2-R2/`（`carbon_CHS.iso` SHA-256 `79a05f4d...`、`mw_CHS.iso` SHA-256 `b6da8989...`），保留 `CHS-Offline-NFS2` 不动，构建脚本 `tools/nfs2_r2_repair.py`，详见 `docs/NFS2-R2-Audit.md`。
+- **Carbon OTC R2**：反汇编 `carbon_eboot.bin` 确认 `0x11bda4` `HudWrappedText::Init` 宽 `160px`（`M_Rival_Ready` `#1998`）、`eventselection.big` `143px`、`map.big` `85px`、`mcaddmusicinfo.big` `268px`、`faqtemplate.big` `294px`。修复 `main` 19 处（含 `#1998`/`#1982` 超限、`#2415`、10 条 FAQ、确认框/碎尾、`#1468/#2257` `KM/H -> 公里/时`）、`netcore` 4 处碎尾；`hud/fontbootup.viv::BD11.mfn` 补齐 7 个缺失 EBOOT 字（`峡谷延均户端络`）且图集保持 `512×332` 零增高（`hudenglish.viv` 不动，`MPH` 暂保留英文以防扩大赛中显存）；同步更新 `bootbundle.viv` 与两份 `netcore*boot.viv`。
+- **MW510 R2**：发现 `hud/loadingbootup.viv` 的 `NFSBody10/12` 缺 TRC 存读档核心字 `勿`/`况` 及 20 个 EBOOT 键汉字，从 `realfonts.viv::NFSBody12.mfn` 移植 22 字并以 `pad=0` 紧凑重排，图集反缩至 `512×252`/`512×256`（省 ~20.9 KB、`loadingbootup.viv` 缩 1,536 B、`bootbundle.viv` 缩 3,948 B）；重排 `careereventdetails.big` (`191px`) 的 45 条超限 `M_Event_Template`（考虑 `<BN>/<TN>/<TM>/<ET>` 展开宽）、27 条 `pspstdpopup.big` (`180px`) 弹窗及 4 条 FAQ；补译 `#1092/#1832` `公里/时` 与 `#1094/#1841` `英里/时`（0 缺字）；同步更新 `bootbundle.viv`。
+- **验证与边界**：两作全量 LBA/字节回读与标注 APT 框 0 超限通过；隔离 PPSSPP（`PSPModel=0` 32 MB + `Sound=True`）冷启双作通过（`ULAS42080` & `ULAS42031`, `bad_mem=0`, `umd_err=0`，截图确认标题、字幕、安全提示与档案页清晰无串边）。固定内存池未改动，Carbon 住宅区 LAYLA 历史死机仍未复现，不标记为已解决。
+六作冻结复核（R4 与 NFS2-R2）：用户确认卡本峡谷已经不死机，覆盖旧的住宅区待确认状态，未指定实测哈希与原因。六份交付盘离线核验详见 docs/NFS6-freeze.md。未发现明确冻结根因，重点关注无间风云转场、街头狂飙重赛及 MW 联机池。未运行模拟器或修改镜像。
+六作内存修订交付 D:/极品飞车系列/CHS-Offline-Memory，详见 docs/NFS6-memory.md。以 R4、双作 R2 为基线，五作压缩优化，变速保持相同。EBOOT 均保留。无间风云加载表 44DA60 对应三套字体 262528 B，不能把 FontBootUp 全部计入 LoadingScreenHeap。仅离线回读，未证明 PSP-1000 实际峰值。

@@ -477,8 +477,9 @@ def rebuild_with_charset(
         if ch_str in BOTTOM_ALIGN_PUNCT:
             yoff = max(-128, min(127, hanzi_bottom - gh_eff))
         if heading_rise and (0x4E00 <= code <= 0x9FFF or ch_str in BOTTOM_ALIGN_PUNCT):
-            # Keep the compact heading clear of the pause footer's bottom edge.
-            yoff = max(0, yoff - heading_rise)
+            # Keep the compact heading clear of the pause footer's bottom edge / HUD /9 counter.
+            floor_y = min_new_ink_y if min_new_ink_y is not None else 0
+            yoff = max(floor_y, yoff - heading_rise)
         # Keep tight natural advance (12px for 11px-cropped SimSun Hanzi, +1 only when ink fills full advance)
         final_adv = adv + (1 if adv <= gw_eff else 0)
         glyphs.append(dict(ch=code, w=gw_eff, h=gh_eff, xoff=xoff, yoff=yoff, adv=final_adv, bits=bits))

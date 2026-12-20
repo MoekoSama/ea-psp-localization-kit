@@ -88,7 +88,7 @@ def render_neko_preview(neko_bytes: bytes, lines: list[str], out_atlas: Path, ou
             g = glyphs[gi]
             gw, gh = int(round(g["w"])), int(round(g["h"]))
             if gw > 0 and gh > 0:
-                x0 = int(round(g["x"]))
+                x0 = int(round(g["x"] + g["xb"]))
                 y0 = int(round(g["y"] - g["yb"]))
                 tile = Image.fromarray(rgba[y0 : y0 + gh, x0 : x0 + gw], "RGBA")
                 dx = int(round(cx + g["xb"]))

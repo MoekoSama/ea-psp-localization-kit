@@ -5,6 +5,8 @@ from pathlib import Path
 from offline_text import CONTROL
 
 R3 = json.loads(Path(__file__).with_name('r3_copy.json').read_text('utf8'))
+R4_PATH = Path(__file__).with_name('r4_copy.json')
+R4 = json.loads(R4_PATH.read_text('utf8')) if R4_PATH.exists() else {}
 
 # Preserve the source translations. These fixed boxes have no scrolling.
 COPY = {
@@ -21,17 +23,20 @@ COPY = {
 }
 
 
-def screen_rows(game, table, revision=3):
+def screen_rows(game, table, revision=4):
     rows = table['strings']
     revised = list(rows)
     for i, text in (COPY.get(game, {}) if table['name']=='main' else {}).items():
         row = rows[i]
         assert row['index'] == i and not row['controls']
         revised[i] = dict(row, zh=text)
-    if revision == 3:
+    if revision >= 3:
+        merged = dict(R3)
+        if revision >= 4:
+            merged.update(R4)
         for i, row in enumerate(revised):
-            if row['stable_id'] in R3:
-                revised[i] = dict(row, zh=R3[row['stable_id']])
+            if row['stable_id'] in merged:
+                revised[i] = dict(row, zh=merged[row['stable_id']])
             source = row['en_uk'] if game=='shift' and i==43 else row.get('en',row.get('en_us'))
             def positional(s):
                 return [c for c in CONTROL.findall(s) if c.startswith('%') and c[-1].isalpha()]

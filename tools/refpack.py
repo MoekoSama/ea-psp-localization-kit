@@ -80,7 +80,7 @@ def _emit_literals(out: bytearray, data: bytes, start: int, end: int) -> int:
     return pos
 
 
-def compress(data: bytes) -> bytes:
+def compress(data: bytes, *, depth: int = 16) -> bytes:
     """Fast hash-table LZ77 RefPack (0x10FB) compressor, exact round-trip safe."""
     n = len(data)
     if n >= (1 << 24):
@@ -94,7 +94,7 @@ def compress(data: bytes) -> bytes:
     chains: dict[bytes, list[int]] = {}
     lit_start = 0
     i = 0
-    max_chain = 16
+    max_chain = depth
 
     while i < n:
         best_len = 0
@@ -176,7 +176,7 @@ def compress(data: bytes) -> bytes:
 
         # Populate hash chain lightly for skipped positions so future matches stay strong
         end_pos = i + best_len
-        step = 1 if best_len <= 32 else 4
+        step = 1 if best_len <= 32 or depth > 16 else 4
         for j in range(i + 1, min(end_pos, n - 2), step):
             k2 = data[j:j + 3]
             c2 = chains.get(k2)

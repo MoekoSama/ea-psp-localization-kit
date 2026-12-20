@@ -57,8 +57,14 @@ def check_shift():
         alpha=np.array(face['clut'])[:,3][face['atlas']]
         for c in chars(texts):
             r=face['glyphs'][cmap[ord(c)]]
-            left,top=int(r['x']),int(r['y']-r['yb'])
-            assert alpha[top:top+int(r['h']),left:left+int(r['w'])].any(),c
+            left,top=int(round(r['x']+r['xb'])),int(round(r['y']-r['yb']))
+            gw,gh=int(round(r['w'])),int(round(r['h']))
+            tile=alpha[top:top+gh,left:left+gw]
+            assert tile.shape==(gh,gw) and tile.any(),(c,r)
+            # Verify clean 1px transparent gutters around [x+xb .. x+xb+w]: if bearing offset were wrong,
+            # the glyph's own left/right stroke would spill into the gutter at left-1 or left+gw!
+            if ord(c) >= 0x2E80:
+                assert (left == 0 or not alpha[top:top+gh, left-1].any()) and (left+gw >= face['tex_w'] or not alpha[top:top+gh, left+gw].any()), ('gutter/bearing clip', c, r)
             if c in '《〈「『【（':
                 assert r['xb']==0
         return [len(chars(texts)),face['tex_h'],face['line_h']]
@@ -99,7 +105,10 @@ def verify():
                         x,y,w,h = (r[a] for a in ('x','y','w','h'))
                         assert alpha[y:y+h,x:x+w].any(), (g,k,name,c)
                         if '\u4e00'<=c<='\u9fff':
-                            assert 0<=r['yoff'] and r['yoff']+h<=t['line_h'], (g,k,name,c,r)
+                            min_yo = -2 if (g=='prostreet' and name in ('nfs4_body_11.mfn','nfs4_oblique_11.mfn','nfs4_info_9.mfn','nfs4_selection_13.mfn','nfs4_title_15.mfn')) else 0
+                            assert min_yo<=r['yoff'] and r['yoff']+h<=t['line_h'], (g,k,name,c,r)
+                            if g=='prostreet' and name=='nfs4_info_9.mfn':
+                                assert r['yoff']+h<=9, ('HUD Nfs4_info_9 too low, would hit /9 at y=9',c,r)
                     result[g+'/'+k+'/'+name] = [len(needed),t['tex_h'],t['line_h']]
                     if 'bootup' in k:
                         if name=='fsblack14.mfn':
