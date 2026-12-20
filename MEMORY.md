@@ -77,3 +77,6 @@
 - **验证与边界**：两作全量 LBA/字节回读与标注 APT 框 0 超限通过；隔离 PPSSPP（`PSPModel=0` 32 MB + `Sound=True`）冷启双作通过（`ULAS42080` & `ULAS42031`, `bad_mem=0`, `umd_err=0`，截图确认标题、字幕、安全提示与档案页清晰无串边）。固定内存池未改动，Carbon 住宅区 LAYLA 历史死机仍未复现，不标记为已解决。
 六作冻结复核（R4 与 NFS2-R2）：用户确认卡本峡谷已经不死机，覆盖旧的住宅区待确认状态，未指定实测哈希与原因。六份交付盘离线核验详见 docs/NFS6-freeze.md。未发现明确冻结根因，重点关注无间风云转场、街头狂飙重赛及 MW 联机池。未运行模拟器或修改镜像。
 六作内存修订交付 D:/极品飞车系列/CHS-Offline-Memory，详见 docs/NFS6-memory.md。以 R4、双作 R2 为基线，五作压缩优化，变速保持相同。EBOOT 均保留。无间风云加载表 44DA60 对应三套字体 262528 B，不能把 FontBootUp 全部计入 LoadingScreenHeap。仅离线回读，未证明 PSP-1000 实际峰值。
+清理后仅保留 CHS-Offline-Memory 六份交付 ISO，清理前已核对全部 SHA256。删除 20 份旧版、4 份 smoke 镜像及旧构建和转码临时文件。清单 work/cleanup-memory.csv。重新生成内存版前需先重建 R4、NFS2 和 NFS2-R2，保留 D 盘根目录两作输入及项目原盘、最新布局、tour.pmf。
+六作缺字复核见 docs/NFS6-glyph.md、work/glyph-result.json。卡本 LAYLA1 为六组编号之一，#1998 三行超出两行框，结算名疑似 UTF8 按单字节读取。媒体中心及联机 15 个控件引用字体缺 20 字。未发现内存优化新增缺字，尚未修复，不能以全局字库并集替代按控件验证。
+六作现行交付 CHS-Offline-Display，见 docs/NFS6-display.md。卡本 10 个显示副本去除 LAYLA 1–6 编号，结算 157AF4/157B08 走 95B00 解码及宽字符绘制。PPST 只读指针链重放到绘制入口，旧档携旧代码，不能用旧即时存档判断新 ISO 是否生效。卡本及街头狂飙解决 107 处字体映射和 15 处缺字，122 处测宽通过，其余四作哈希未变。未实测真机峰值。
