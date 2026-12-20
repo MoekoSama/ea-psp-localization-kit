@@ -30,7 +30,7 @@ MW510_OVERRIDES = {
 }
 
 TOKEN_RE = re.compile(
-    r"(#[A-Za-z]|%[0-9.]*[a-zA-Z%]|<[^>]+>|\{[^}]+\}|——|……|[A-Za-z0-9_./:'’\-™®©]+|\s+|.)"
+    r"(Memory[\xa0 ]Stick(?: Duo)?™?|#[A-Za-z]|%[0-9.]*[a-zA-Z%]|%\d+|<[^>]+>|\{[^}]+\}|——|……|[A-Za-z0-9_./:'’\-™®©]+|\s+|.)"
 )
 
 DIALOG_KEYWORDS = (

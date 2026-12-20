@@ -601,8 +601,10 @@ def rebuild_neko_font_with_charset(
         elif cp >= 0x2E80 and h > 0:
             # Uniform baseline shift preserves each glyph's natural optical vertical position
             yb_adj = float(yb + cjk_yb_delta)
-            xb_adj = max(0.0, float(xb))
-            adv_adj = max(float(w + 1), float(adv))
+            # Neko also uses the bearing for atlas sampling. A half-em
+            # offset clips the opening book-title mark at a line boundary.
+            xb_adj = 0.0 if ch in '《〈「『【（' else max(0.0, float(xb))
+            adv_adj = float(w + 1) if ch in '《〈「『【（》〉」』】）' else max(float(w + 1), float(adv))
         else:
             yb_adj = float(yb)
             xb_adj = float(xb)

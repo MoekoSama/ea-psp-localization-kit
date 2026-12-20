@@ -260,6 +260,7 @@ def rebuild_with_charset(
     min_new_ink_y: int | None = None,
     heading_ink_height: int | None = None,
     heading_rise: int = 0,
+    font_overrides=None,
 ) -> tuple[bytes, dict]:
     """Preserve or replace ASCII glyphs, optionally prune unused >=0x80, and inject target chars + aliases."""
     tpl = parse_fntm_full(template_bytes)
@@ -331,13 +332,15 @@ def rebuild_with_charset(
             continue
         if drop_unused_latin1 and ch >= 128 and ch not in target_code_set:
             continue
-        seen_ch.add(ch)
         w, h, x, y = r['w'], r['h'], r['x'], r['y']
         if w > 0 and h > 0:
             crop = old_atlas[y:y + h, x:x + w]
+            if font_overrides is not None and ch in target_code_set and not any(old_pal[int(index)][3] for index in np.unique(crop)):
+                continue
             bits = crop.copy()
         else:
             bits = np.zeros((0, 0), dtype=np.uint8)
+        seen_ch.add(ch)
         glyphs.append({**r, 'bits': bits})
 
     # Measure & rasterize target characters (missing CJK + replaced ASCII when replace_ascii=True)
@@ -382,6 +385,8 @@ def rebuild_with_charset(
         use_font = pil_font
         if primary_cmap is not None and code not in primary_cmap and fallback_font is not None:
             use_font = fallback_font
+        if font_overrides and ch_str in font_overrides:
+            use_font = font_overrides[ch_str]
 
         # Measure with baseline anchor 'ls'
         bbox = measure.textbbox((0, 0), ch_str, font=use_font, anchor='ls')
@@ -506,6 +511,27 @@ def rebuild_with_charset(
     tex_h = cy + row_h + pad
     if tex_h % 2 == 1:
         tex_h += 1
+
+    # Reuse shelf tails without changing ink or gutters. Keep the original
+    # placement if the alternative fails to reduce texture memory.
+    shelves, locations = [], {}
+    bottom = pad
+    for idx in pack_order:
+        w, h = glyphs[idx]['w'], glyphs[idx]['h']
+        if not w or not h:
+            continue
+        shelf = max((s for s in shelves if s[0]+w+pad<=tex_w),
+                    key=lambda s:s[0], default=None)
+        if shelf is None:
+            shelf = [pad,bottom]
+            shelves.append(shelf)
+            bottom += h+pad
+        locations[idx] = tuple(shelf)
+        shelf[0] += w+pad
+    if bottom+(bottom%2)<tex_h:
+        tex_h=bottom+(bottom%2)
+        for idx,(x,y) in locations.items():
+            glyphs[idx]['x'],glyphs[idx]['y']=x,y
 
     # Add zero-pixel alias records pointing to existing atlas tiles (e.g., 1-byte rival name mapping)
     if alias_map:

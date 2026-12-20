@@ -478,7 +478,7 @@ def build_undercover():
 # 4. Shift (ULUS10462) — In-place Data.fxp update using the 7.33 MB zero gap!
 # ---------------------------------------------------------------------------
 
-def build_shift():
+def build_shift(*, translated=None, font=None, output=None, intro=None):
     slug = "shift"
     iso_path = ROOT / "Need for Speed - Shift (Asia) (En,Fr,Es).iso"
     _, fmap = ext.read_iso_index(iso_path)
@@ -520,6 +520,11 @@ def build_shift():
         texts = [r["text"] for r in p["records"]]
         hits = 0
         for i, s in enumerate(texts):
+            if translated is not None:
+                assert len(translated) == len(texts)
+                texts[i] = translated[i] or s
+                hits += texts[i] != s
+                continue
             su = s.strip().upper()
             if su in exact_map:
                 texts[i] = exact_map[su]
@@ -542,14 +547,14 @@ def build_shift():
     # Use Shift's native shared 512x512 CJK font (Frontend/JapanFont.arena, 1,100+ glyphs)
     # via 12 non-relocated MIPS instructions in decrypted EBOOT.BIN (same pattern as official JP build:
     # loads ONE 512x512 font for all 3 slots, zero memory bloat vs 3 separate 512x512 fonts!).
-    jp_font = (FONTS_DIR / slug / "JapanFont.arena").read_bytes()
+    jp_font = font or (FONTS_DIR / slug / "JapanFont.arena").read_bytes()
     shift_rewritten = list(exact_map.values()) + [
         "极品飞车：变速 汉化测试（US）· 自动存档提示",
         "极品飞车：变速 汉化测试（UK）· 自动存档提示",
         "极品飞车：变速 汉化测试（US）· 请勿拔出记忆棒",
         "极品飞车：变速 汉化测试（UK）· 请勿拔出记忆棒",
     ]
-    verify_font_coverage(f"{slug}/JapanFont", shift_rewritten, {"JapanFont.arena": jp_font}, kind="neko")
+    verify_font_coverage(f"{slug}/JapanFont", translated or shift_rewritten, {"JapanFont.arena": jp_font}, kind="neko")
 
     # Patch decrypted Shift ELF (11 non-relocated MIPS instructions):
     # 1. Expand "Fonts" memory partition @0x1be3b4 from 0x28000 (160 KB) -> 0x38000 (224 KB)
@@ -601,14 +606,28 @@ def build_shift():
         "Language/strings/mainUK.bin": uk_patched,
         "Cache/Boot.cache": boot_rebuilt,
     }
-    patched_fxp0 = WORK_ASSETS / slug / "Data.fxp"
+    patched_fxp0 = (output.with_suffix(".fxp") if output else WORK_ASSETS / slug / "Data.fxp")
     fxp_info = shift_codec.patch_fxp0_file(iso_path, fxp0_lba, fxp0_sz, fxp1_sz, replacements, patched_fxp0)
+    if intro is not None:
+        # Replace the movie inside its original allocation, keeping all sector indices.
+        entry = idx['by_lower']['ovid/intro.pmf']
+        assert entry['vol']==0 and len(intro)<=entry['size'] and intro.startswith(b'PSMF0014')
+        assert int.from_bytes(intro[12:16],'big')+2048 == len(intro)
+        with patched_fxp0.open('r+b') as dst:
+            dst.seek(entry['sector']*2048)
+            assert dst.read(8)==b'PSMF0014'
+            dst.seek(entry['sector']*2048)
+            dst.write(intro)
+            dst.write(bytes(entry['size']-len(intro)))
+            dst.seek(0xa4+16*entry['index']+4)
+            dst.write(struct.pack('<I',len(intro)))
+        replacements['ovid/intro.pmf'] = intro
     new_fxp0_sz = fxp_info["new_fxp0_size"]
     assert new_fxp0_sz <= max_fxp0_bytes, f"Data.fxp grew past free gap: {new_fxp0_sz:,} > {max_fxp0_bytes:,}"
     print(f"  [{slug}] Data.fxp: {fxp0_sz:,} -> {new_fxp0_sz:,} B (+{new_fxp0_sz - fxp0_sz:,} B, fits inside {max_fxp0_bytes - fxp0_sz:,} B zero gap!)")
 
     # Copy Shift ISO and write patched Data.fxp IN-PLACE at LBA 58560 + patched decrypted EBOOT.BIN at LBA 32 (smaller than encrypted EBOOT, ZERO ISO growth!)
-    out_iso = SMOKE_ISOS / f"{slug}_smoke.iso"
+    out_iso = output or SMOKE_ISOS / f"{slug}_smoke.iso"
     tmp_iso = out_iso.with_suffix(".iso.building")
     if tmp_iso.exists():
         tmp_iso.unlink()
